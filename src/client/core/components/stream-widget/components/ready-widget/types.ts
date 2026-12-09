@@ -1,1 +1,3 @@
-export type ReadyWidgetInput = object;
+export type ReadyWidgetInput = {
+  color?: string;
+};

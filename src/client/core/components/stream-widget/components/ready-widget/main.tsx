@@ -1,16 +1,18 @@
 import { msg } from "@lingui/core/macro";
-import { Button } from "@mantine/core";
+import { Button, Group } from "@mantine/core";
+import { Panel } from "@radio-aktywne/ui";
 import { useCallback } from "react";
 
 import type { ReadyWidgetInput } from "./types";
 
-import { LoadingWidget } from "../../../../../../common/core/components/generic/loading-widget";
 import { useLocalization } from "../../../../../../isomorphic/localization/hooks/use-localization";
 import { useNotifications } from "../../../../../../isomorphic/notifications/hooks/use-notifications";
 import { useStream } from "../../../../hooks/use-stream";
+import { LoadingPanel } from "../loading-panel";
+import { RecordingBadge } from "../recording-badge";
 import { ReadyPreview } from "./components/ready-preview";
 
-export function ReadyWidget({}: ReadyWidgetInput) {
+export function ReadyWidget({ color }: ReadyWidgetInput) {
   const { localization } = useLocalization();
   const { notifications } = useNotifications();
 
@@ -35,27 +37,27 @@ export function ReadyWidget({}: ReadyWidgetInput) {
       });
   }, [unready, notifications.error, notifications.success]);
 
-  if (state.state !== "ready") return <LoadingWidget />;
+  if (state.state !== "ready") return <LoadingPanel color={color} />;
 
   return (
-    <>
+    <Panel
+      actions={<RecordingBadge recording={state.data.recording} />}
+      color={color}
+      footer={
+        <Group justify="flex-end">
+          <Button onClick={handleUnready} variant="outline">
+            {localization.localize(msg({ message: "Unready" }))}
+          </Button>
+          <Button onClick={handleStart}>
+            {localization.localize(
+              msg({ context: "action", message: "Start" }),
+            )}
+          </Button>
+        </Group>
+      }
+      title={localization.localize(msg({ message: "Stream" }))}
+    >
       <ReadyPreview data={state.data} />
-      <Button
-        color="ra-red"
-        mt="auto"
-        onClick={handleStart}
-        style={{ flexShrink: 0 }}
-      >
-        {localization.localize(msg({ context: "action", message: "Start" }))}
-      </Button>
-      <Button
-        color="gray"
-        onClick={handleUnready}
-        style={{ flexShrink: 0 }}
-        variant="default"
-      >
-        {localization.localize(msg({ message: "Unready" }))}
-      </Button>
-    </>
+    </Panel>
   );
 }

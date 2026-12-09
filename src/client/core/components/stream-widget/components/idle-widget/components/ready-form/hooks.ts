@@ -1,13 +1,14 @@
+import type { Dayjs } from "dayjs";
 import type { SetNonNullableDeep, SetRequiredDeep } from "type-fest";
 
 import { useMutation, useSuspenseQuery } from "@tanstack/react-query";
-import dayjs, { type Dayjs } from "dayjs";
 import { sortBy, uniqBy } from "es-toolkit/array";
 import { useMemo, useState } from "react";
 
 import type { InstancesModelsShow } from "../../../../../../../../common/apis/beaver/types";
 import type { ReadyFormInitialValues } from "./types";
 
+import { dayjs } from "../../../../../../../../common/dates/vars/dayjs";
 import { useLocalization } from "../../../../../../../../isomorphic/localization/hooks/use-localization";
 import { orpcClientSideQueryClient } from "../../../../../../../orpc/vars/clients";
 
@@ -107,32 +108,6 @@ export function useInitialValues(
               ?.title ?? ""),
     }),
     [selected],
-  );
-}
-
-export function useEarliestLatest(instances: ReturnType<typeof useInstances>) {
-  const { localization } = useLocalization();
-
-  return useMemo(
-    () =>
-      instances.reduce(
-        (acc, instance) => {
-          const start = dayjs
-            .tz(instance.start, instance.event.timezone)
-            .locale(localization.locale)
-            .local();
-
-          if (!acc[0] || !acc[1])
-            return [start, start] satisfies [Dayjs, Dayjs];
-
-          if (start.isBefore(acc[0])) acc[0] = start;
-          if (start.isAfter(acc[1])) acc[1] = start;
-
-          return acc;
-        },
-        [null, null] as [Dayjs, Dayjs] | [null, null],
-      ),
-    [localization.locale, instances],
   );
 }
 

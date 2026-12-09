@@ -17,36 +17,49 @@ msgstr ""
 msgid "/"
 msgstr "/"
 
-#: src/isomorphic/identity/components/identity-widget/main.tsx:59
+#: src/isomorphic/access/components/forbidden-widget/main.tsx:29
+msgid "Access denied"
+msgstr "Access denied"
+
+#: src/isomorphic/identity/components/identity-widget/main.tsx:53
 msgid "Account"
 msgstr "Account"
 
+#: src/isomorphic/identity/components/identity-widget/main.tsx:56
+msgid "All apps"
+msgstr "All apps"
+
 #: src/client/core/components/stream-widget/components/idle-widget/components/ready-form/main.tsx:180
-#: src/client/example/components/example-widget/main.tsx:50
+#: src/client/example/components/example-widget/main.tsx:51
+#: src/isomorphic/core/components/generic/error-widget/main.tsx:24
 msgid "An unexpected error occurred"
 msgstr "An unexpected error occurred"
-
-#: src/isomorphic/identity/components/identity-widget/main.tsx:54
-msgid "Apps"
-msgstr "Apps"
 
 #: src/app/(root)/layout.tsx:39
 msgid "Broadcast streaming app 🎤"
 msgstr "Broadcast streaming app 🎤"
 
+#: src/client/core/components/status-widget/components/busy-status/main.tsx:58
+msgid "Busy"
+msgstr "Busy"
+
+#: src/client/core/components/stream-widget/components/idle-widget/components/ready-form/components/create-event-form/main.tsx:67
+msgid "Close"
+msgstr "Close"
+
 #: src/client/core/components/stream-widget/components/idle-widget/components/ready-form/main.tsx:172
 msgid "Conflicting input"
 msgstr "Conflicting input"
 
-#: src/client/core/components/stream-widget/components/idle-widget/components/ready-form/components/create-event-form/main.tsx:109
+#: src/client/core/components/stream-widget/components/idle-widget/components/ready-form/components/create-event-form/main.tsx:75
 msgid "Create"
 msgstr "Create"
 
-#: src/client/core/components/stream-widget/components/idle-widget/components/ready-form/main.tsx:205
+#: src/client/core/components/stream-widget/components/idle-widget/components/ready-form/components/create-event-form/main.tsx:80
 msgid "Create one-time event"
 msgstr "Create one-time event"
 
-#: src/client/core/components/stream-widget/components/idle-widget/components/ready-form/components/create-event-form/main.tsx:99
+#: src/client/core/components/stream-widget/components/idle-widget/components/ready-form/components/create-event-form/main.tsx:109
 msgctxt "time"
 msgid "End"
 msgstr "End"
@@ -55,18 +68,37 @@ msgstr "End"
 msgid "Enter some value"
 msgstr "Enter some value"
 
-#: src/isomorphic/notifications/hooks/use-notifications/main.ts:40
+#: src/client/core/components/stream-widget/components/idle-widget/components/ready-form/main.tsx:281
+msgid "Enter title"
+msgstr "Enter title"
+
+#: src/isomorphic/access/components/forbidden-widget/main.tsx:22
+#: src/isomorphic/core/components/generic/error-widget/main.tsx:17
+#: src/isomorphic/core/components/generic/error-widget/main.tsx:20
+#: src/isomorphic/core/components/generic/not-found-widget/main.tsx:23
 msgid "Error"
 msgstr "Error"
 
-#: src/app/(root)/(stream)/(master)/(detail)/error.tsx:11
+#: src/app/(root)/(main)/error.tsx:11
 #: src/app/(root)/error.tsx:11
-msgid "Error • poppy"
-msgstr "Error • poppy"
+msgid "Error • Studio"
+msgstr "Error • Studio"
+
+#: src/isomorphic/access/components/forbidden-widget/main.tsx:18
+msgid "Error 403"
+msgstr "Error 403"
+
+#: src/isomorphic/core/components/generic/not-found-widget/main.tsx:19
+msgid "Error 404"
+msgstr "Error 404"
 
 #: src/client/core/components/stream-widget/components/idle-widget/components/ready-form/main.tsx:147
 msgid "Event created"
 msgstr "Event created"
+
+#: src/client/example/components/example-widget/main.tsx:71
+msgid "Example"
+msgstr "Example"
 
 #: src/client/core/hooks/use-stream/main.ts:58
 msgid "Failed to make stream ready"
@@ -81,136 +113,148 @@ msgid "Failed to start stream, and some resources failed to clean up"
 msgstr "Failed to start stream, and some resources failed to clean up"
 
 #: src/app/(root)/forbidden.tsx:10
-msgid "Forbidden • poppy"
-msgstr "Forbidden • poppy"
+msgid "Forbidden • Studio"
+msgstr "Forbidden • Studio"
 
-#: src/client/core/components/status-widget/components/free-badge/main.tsx:22
+#: src/client/example/components/example-widget/main.tsx:73
+msgid "Form"
+msgstr "Form"
+
+#: src/client/core/components/status-widget/components/free-status/main.tsx:13
 msgid "Free"
 msgstr "Free"
 
-#: src/isomorphic/notifications/hooks/use-notifications/main.ts:51
-msgid "Info"
-msgstr "Info"
+#: src/isomorphic/core/components/generic/not-found-widget/main.tsx:35
+msgid "Home page"
+msgstr "Home page"
 
-#: src/client/core/components/stream-widget/components/idle-widget/components/ready-form/main.tsx:249
+#: src/client/core/components/stream-widget/components/idle-widget/components/ready-form/main.tsx:257
 msgid "Instance"
 msgstr "Instance"
 
-#: src/client/core/components/stream-widget/components/idle-widget/main.tsx:24
+#: src/client/core/components/stream-widget/components/idle-widget/main.tsx:29
 msgid "Instance is required"
 msgstr "Instance is required"
 
 #: src/client/core/components/stream-widget/components/idle-widget/components/ready-form/main.tsx:160
-#: src/client/core/components/stream-widget/components/idle-widget/main.tsx:22
-#: src/client/core/components/stream-widget/components/idle-widget/main.tsx:29
-#: src/client/core/components/stream-widget/components/idle-widget/main.tsx:63
-#: src/client/example/components/example-widget/main.tsx:39
-#: src/client/example/components/example-widget/main.tsx:60
+#: src/client/core/components/stream-widget/components/idle-widget/main.tsx:27
+#: src/client/core/components/stream-widget/components/idle-widget/main.tsx:34
+#: src/client/core/components/stream-widget/components/idle-widget/main.tsx:68
+#: src/client/example/components/example-widget/main.tsx:40
+#: src/client/example/components/example-widget/main.tsx:61
 msgid "Invalid input"
 msgstr "Invalid input"
 
-#: src/client/core/components/status-widget/main.tsx:38
+#: src/client/core/components/status-widget/main.tsx:39
 msgid "Logo"
 msgstr "Logo"
 
-#: src/isomorphic/identity/components/identity-widget/main.tsx:65
+#: src/isomorphic/identity/components/identity-widget/main.tsx:60
 msgid "Logout"
 msgstr "Logout"
 
-#: src/client/core/components/status-widget/components/busy-badge/main.tsx:43
-#: src/client/core/components/stream-widget/components/idle-widget/components/ready-form/components/create-event-form/main.tsx:72
-#: src/client/core/components/stream-widget/components/idle-widget/components/ready-form/main.tsx:226
+#: src/client/core/components/stream-widget/components/idle-widget/components/ready-form/main.tsx:273
+msgid "No instance? Create a one-time event"
+msgstr "No instance? Create a one-time event"
+
+#: src/client/core/components/status-widget/components/busy-status/main.tsx:65
+#: src/client/core/components/stream-widget/components/idle-widget/components/ready-form/components/create-event-form/main.tsx:88
+#: src/client/core/components/stream-widget/components/idle-widget/components/ready-form/main.tsx:238
 msgid "No show"
 msgstr "No show"
 
-#: src/app/(root)/(stream)/(master)/(detail)/not-found.tsx:15
+#: src/app/(root)/(main)/not-found.tsx:15
 #: src/app/(root)/not-found.tsx:15
-msgid "Not Found • poppy"
-msgstr "Not Found • poppy"
+msgid "Not Found • Studio"
+msgstr "Not Found • Studio"
 
-#: src/client/core/components/stream-widget/components/live-widget/components/live-preview/main.tsx:99
-#: src/client/core/components/stream-widget/components/ready-widget/components/ready-preview/main.tsx:70
+#: src/client/core/components/stream-widget/components/recording-badge/main.tsx:18
 msgid "Not recording"
 msgstr "Not recording"
 
-#: src/client/core/components/stream-widget/components/live-widget/components/live-preview/main.tsx:79
+#: src/client/core/components/stream-widget/components/live-widget/components/live-preview/main.tsx:69
+msgid "On air · {range}"
+msgstr "On air · {range}"
+
+#: src/client/core/components/stream-widget/components/idle-widget/components/ready-form/main.tsx:287
+msgid "Options"
+msgstr "Options"
+
+#: src/client/core/components/stream-widget/components/live-widget/components/live-preview/main.tsx:92
 msgid "Overtime"
 msgstr "Overtime"
 
-#: src/isomorphic/core/components/generic/not-found-widget/main.tsx:15
+#: src/isomorphic/core/components/generic/not-found-widget/main.tsx:30
 msgid "Page not found"
 msgstr "Page not found"
 
-#: src/app/(root)/(stream)/(master)/(detail)/(home)/page.tsx:21
-#: src/app/(root)/layout.tsx:45
-msgid "poppy"
-msgstr "poppy"
-
-#: src/client/core/components/stream-widget/components/idle-widget/components/ready-form/main.tsx:302
+#: src/client/core/components/stream-widget/components/idle-widget/components/ready-form/main.tsx:221
 msgid "Ready"
 msgstr "Ready"
 
-#: src/client/core/components/stream-widget/components/idle-widget/components/ready-form/main.tsx:288
+#: src/client/core/components/stream-widget/components/ready-widget/components/ready-preview/main.tsx:52
+msgid "Ready to start · {range}"
+msgstr "Ready to start · {range}"
+
+#: src/client/core/components/stream-widget/components/idle-widget/components/ready-form/main.tsx:308
 msgid "Record the stream"
 msgstr "Record the stream"
 
-#: src/client/core/components/stream-widget/components/live-widget/components/live-preview/main.tsx:98
-#: src/client/core/components/stream-widget/components/ready-widget/components/ready-preview/main.tsx:69
+#: src/client/core/components/stream-widget/components/recording-badge/main.tsx:14
 msgid "Recording"
 msgstr "Recording"
 
-#: src/client/core/components/stream-widget/components/idle-widget/components/ready-form/main.tsx:281
+#: src/client/core/components/stream-widget/components/idle-widget/components/ready-form/main.tsx:301
 msgid "Replace the current stream"
 msgstr "Replace the current stream"
 
-#: src/isomorphic/core/components/generic/error-widget/main.tsx:25
+#: src/isomorphic/core/components/generic/error-widget/main.tsx:32
 msgid "Retry"
 msgstr "Retry"
 
-#: src/client/core/components/stream-widget/components/idle-widget/components/ready-form/components/create-event-form/main.tsx:102
+#: src/client/core/components/stream-widget/components/idle-widget/components/ready-form/components/create-event-form/main.tsx:113
 msgid "Select end date and time"
 msgstr "Select end date and time"
 
-#: src/client/core/components/stream-widget/components/idle-widget/components/ready-form/main.tsx:251
+#: src/client/core/components/stream-widget/components/idle-widget/components/ready-form/main.tsx:259
 msgid "Select instance"
 msgstr "Select instance"
 
-#: src/client/core/components/stream-widget/components/idle-widget/components/ready-form/components/create-event-form/main.tsx:87
+#: src/client/core/components/stream-widget/components/idle-widget/components/ready-form/components/create-event-form/main.tsx:100
 msgid "Select start date and time"
 msgstr "Select start date and time"
 
-#: src/client/core/components/stream-widget/components/idle-widget/components/ready-form/main.tsx:266
-msgid "Set title"
-msgstr "Set title"
-
-#: src/client/core/components/stream-widget/components/idle-widget/components/ready-form/components/create-event-form/main.tsx:71
-#: src/client/core/components/stream-widget/components/idle-widget/components/ready-form/main.tsx:224
+#: src/client/core/components/stream-widget/components/idle-widget/components/ready-form/components/create-event-form/main.tsx:87
+#: src/client/core/components/stream-widget/components/idle-widget/components/ready-form/main.tsx:236
 msgid "Show"
 msgstr "Show"
 
-#: src/isomorphic/core/components/generic/error-widget/main.tsx:16
+#: src/isomorphic/core/components/generic/error-widget/main.tsx:27
 msgid "Something went wrong"
 msgstr "Something went wrong"
 
-#: src/client/core/components/stream-widget/components/ready-widget/main.tsx:49
+#: src/client/core/components/stream-widget/components/ready-widget/main.tsx:53
 msgctxt "action"
 msgid "Start"
 msgstr "Start"
 
-#: src/client/core/components/stream-widget/components/idle-widget/components/ready-form/components/create-event-form/main.tsx:82
+#: src/client/core/components/stream-widget/components/idle-widget/components/ready-form/components/create-event-form/main.tsx:95
 msgctxt "time"
 msgid "Start"
 msgstr "Start"
 
-#: src/client/core/components/status-widget/main.tsx:33
+#: src/client/core/components/status-widget/main.tsx:35
 msgid "Status"
 msgstr "Status"
 
-#: src/client/core/components/stream-widget/components/live-widget/main.tsx:37
+#: src/client/core/components/stream-widget/components/live-widget/main.tsx:38
 msgid "Stop"
 msgstr "Stop"
 
-#: src/client/core/components/stream-widget/main.tsx:30
+#: src/client/core/components/stream-widget/components/idle-widget/components/ready-form/main.tsx:226
+#: src/client/core/components/stream-widget/components/live-widget/main.tsx:42
+#: src/client/core/components/stream-widget/components/loading-panel/main.tsx:15
+#: src/client/core/components/stream-widget/components/ready-widget/main.tsx:58
 msgid "Stream"
 msgstr "Stream"
 
@@ -238,7 +282,7 @@ msgstr "Stream ended unexpectedly"
 msgid "Stream ended unexpectedly, and some resources failed to clean up"
 msgstr "Stream ended unexpectedly, and some resources failed to clean up"
 
-#: src/client/core/components/stream-widget/components/ready-widget/main.tsx:34
+#: src/client/core/components/stream-widget/components/ready-widget/main.tsx:36
 msgid "Stream got unready"
 msgstr "Stream got unready"
 
@@ -246,15 +290,15 @@ msgstr "Stream got unready"
 msgid "Stream got unready, but some resources failed to clean up"
 msgstr "Stream got unready, but some resources failed to clean up"
 
-#: src/client/core/components/stream-widget/components/idle-widget/main.tsx:56
+#: src/client/core/components/stream-widget/components/idle-widget/main.tsx:61
 msgid "Stream is ready"
 msgstr "Stream is ready"
 
-#: src/client/core/components/stream-widget/components/ready-widget/main.tsx:25
+#: src/client/core/components/stream-widget/components/ready-widget/main.tsx:27
 msgid "Stream started"
 msgstr "Stream started"
 
-#: src/client/core/components/stream-widget/components/live-widget/main.tsx:23
+#: src/client/core/components/stream-widget/components/live-widget/main.tsx:26
 msgid "Stream stopped"
 msgstr "Stream stopped"
 
@@ -262,43 +306,49 @@ msgstr "Stream stopped"
 msgid "Stream stopped, but some resources failed to clean up"
 msgstr "Stream stopped, but some resources failed to clean up"
 
+#: src/app/(root)/(main)/(home)/page.tsx:21
+#: src/app/(root)/layout.tsx:45
+#: src/client/core/components/stream-widget/main.tsx:44
+msgid "Studio"
+msgstr "Studio"
+
 #: src/client/example/components/example-widget/components/example-form/main.tsx:40
 msgid "Submit"
 msgstr "Submit"
 
-#: src/isomorphic/notifications/hooks/use-notifications/main.ts:62
-msgid "Success"
-msgstr "Success"
+#: src/isomorphic/core/components/generic/not-found-widget/main.tsx:27
+msgid "This page doesn't exist"
+msgstr "This page doesn't exist"
 
-#: src/client/core/components/stream-widget/components/live-widget/components/live-preview/main.tsx:80
+#: src/client/core/components/stream-widget/components/live-widget/components/live-preview/main.tsx:93
 msgid "Time left"
 msgstr "Time left"
 
-#: src/client/core/components/stream-widget/components/idle-widget/components/ready-form/main.tsx:265
+#: src/client/core/components/stream-widget/components/live-widget/components/live-preview/main.tsx:79
+msgid "Time on air"
+msgstr "Time on air"
+
+#: src/client/core/components/stream-widget/components/idle-widget/components/ready-form/main.tsx:279
 msgid "Title"
 msgstr "Title"
 
-#: src/client/core/components/stream-widget/components/idle-widget/main.tsx:31
+#: src/client/core/components/stream-widget/components/idle-widget/main.tsx:36
 msgid "Title is required"
 msgstr "Title is required"
 
-#: src/client/core/components/stream-widget/components/ready-widget/main.tsx:57
+#: src/client/core/components/stream-widget/components/ready-widget/main.tsx:49
 msgid "Unready"
 msgstr "Unready"
 
-#: src/client/core/components/stream-widget/components/idle-widget/components/ready-form/main.tsx:273
+#: src/client/core/components/stream-widget/components/idle-widget/components/ready-form/main.tsx:293
 msgid "Use a soft start"
 msgstr "Use a soft start"
-
-#: src/isomorphic/notifications/hooks/use-notifications/main.ts:73
-msgid "Warning"
-msgstr "Warning"
 
 #: src/server/orpc/vars/procedures/vars/example/vars/validate/main.ts:29
 msgid "Why did the chicken cross the road? To get to the other side."
 msgstr "Why did the chicken cross the road? To get to the other side."
 
-#: src/isomorphic/access/components/forbidden-widget/main.tsx:16
+#: src/isomorphic/access/components/forbidden-widget/main.tsx:26
 msgid "You are not allowed to access this page"
 msgstr "You are not allowed to access this page"
 

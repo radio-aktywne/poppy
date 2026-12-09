@@ -24,6 +24,10 @@ export async function register() {
           port: config.apis.beaver.port,
           scheme: config.apis.beaver.scheme,
         }).url,
+
+        // Allow streamed request bodies
+        // @ts-expect-error The DOM types don't have this option yet
+        duplex: "half",
       }),
     }),
 
@@ -35,6 +39,10 @@ export async function register() {
           port: config.apis.icanhazdadjoke.port,
           scheme: config.apis.icanhazdadjoke.scheme,
         }).url,
+
+        // Allow streamed request bodies
+        // @ts-expect-error The DOM types don't have this option yet
+        duplex: "half",
       }),
     }),
 
@@ -46,6 +54,10 @@ export async function register() {
           port: config.apis.loris.port,
           scheme: config.apis.loris.scheme,
         }).url,
+
+        // Allow streamed request bodies
+        // @ts-expect-error The DOM types don't have this option yet
+        duplex: "half",
       }),
     }),
 
@@ -57,6 +69,10 @@ export async function register() {
           port: config.apis.octopus.port,
           scheme: config.apis.octopus.scheme,
         }).url,
+
+        // Allow streamed request bodies
+        // @ts-expect-error The DOM types don't have this option yet
+        duplex: "half",
       }),
     }),
 
@@ -68,6 +84,10 @@ export async function register() {
           port: config.apis.whip.port,
           scheme: config.apis.whip.scheme,
         }).url,
+
+        // Allow streamed request bodies
+        // @ts-expect-error The DOM types don't have this option yet
+        duplex: "half",
       }),
     }),
   };

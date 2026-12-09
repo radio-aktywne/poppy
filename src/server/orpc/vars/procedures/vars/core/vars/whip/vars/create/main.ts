@@ -6,7 +6,11 @@ export const create = orpcServerRootBase.core.whip.create
   .use(authenticatedMiddleware)
   .handler(async ({ errors, input }) => {
     const { data: createSessionData, response: createSessionResponse } =
-      await state.current.apis.whip.createSession({ body: input });
+      await state.current.apis.whip.createSession({
+        body: input,
+        bodySerializer: null,
+        parseAs: "text",
+      });
 
     if (createSessionData === undefined) {
       if (createSessionResponse?.status === 409) throw errors.CONFLICT();

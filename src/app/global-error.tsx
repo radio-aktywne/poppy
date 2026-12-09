@@ -10,7 +10,7 @@ function getDescription({}: ErrorMetadataUtilityInput = {}) {
 }
 
 function getTitle({}: ErrorMetadataUtilityInput = {}) {
-  return "Error • poppy";
+  return "Error • Studio";
 }
 
 export default function GlobalError({ reset }: ErrorInput) {

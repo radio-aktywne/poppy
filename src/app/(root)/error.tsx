@@ -8,7 +8,7 @@ import { Metadata } from "../../isomorphic/metadata/components/metadata";
 import { RootErrorView } from "./error.view";
 
 function getTitle({}: ErrorMetadataUtilityInput = {}) {
-  return msg({ message: "Error • poppy" });
+  return msg({ message: "Error • Studio" });
 }
 
 export default function RootError({ reset }: ErrorInput) {
