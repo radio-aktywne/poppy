@@ -1,3 +1,4 @@
+import type { Dayjs } from "dayjs";
 import type { HasRequiredKeys } from "type-fest";
 import type * as z from "zod";
 
@@ -53,11 +54,17 @@ export type ReadyFormOnSubmit = UseFormOnSubmit<
   z.output<ReadyFormOutputSchema>
 >;
 
+export type ReadyFormColor = string;
+
+export type ReadyFormNow = Dayjs;
+
 export type ReadyFormInput = (HasRequiredKeys<
   z.output<ReadyFormInputSchema>
 > extends true
   ? { initialValues: ReadyFormInitialValues }
   : { initialValues?: ReadyFormInitialValues }) & {
+  color?: ReadyFormColor;
+  now: ReadyFormNow;
   onError?: ReadyFormOnError;
   onSubmit: ReadyFormOnSubmit;
 };

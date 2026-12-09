@@ -1,23 +1,25 @@
 import { msg } from "@lingui/core/macro";
 import {
-  ActionIcon,
   Button,
   Checkbox,
+  Container,
   Group,
+  InputWrapper,
   Modal,
   Select,
   Stack,
   TextInput,
 } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
-import { Center } from "@radio-aktywne/ui";
-import { isString } from "es-toolkit/predicate";
-import { useCallback, useEffect, useState } from "react";
-import { MdOutlineAddBox } from "react-icons/md";
+import { Panel } from "@radio-aktywne/ui";
+import { Suspense, useCallback, useEffect, useState } from "react";
+import { TbArrowRight } from "react-icons/tb";
 
 import type { InstancesModelsShow } from "../../../../../../../../common/apis/beaver/types";
 import type { ReadyFormInput } from "./types";
 
+import { LoadingWidget } from "../../../../../../../../common/core/components/generic/loading-widget";
+import { formatRange } from "../../../../../../../../common/dates/lib/format-range";
 import { dayjs } from "../../../../../../../../common/dates/vars/dayjs";
 import { getValidationIssue } from "../../../../../../../../common/orpc/lib/get-validation-issue";
 import { isOrpcDefinedError } from "../../../../../../../../common/orpc/lib/is-orpc-defined-error";
@@ -30,7 +32,6 @@ import {
 } from "./components/create-event-form";
 import {
   useAvailable,
-  useEarliestLatest,
   useEventsCreateMutation,
   useFilteredInstances,
   useInitialValues,
@@ -41,7 +42,9 @@ import {
 import { Schemas } from "./schemas";
 
 export function ReadyForm({
+  color,
   initialValues: initialInitialValues,
+  now,
   onError,
   onSubmit,
 }: ReadyFormInput) {
@@ -55,13 +58,10 @@ export function ReadyForm({
   const { localization } = useLocalization();
   const { notifications } = useNotifications();
 
-  const [now] = useState(dayjs().locale(localization.locale).local());
-
   const available = useAvailable();
   const instances = useInstances(now);
   const shows = useShows(instances);
   const initialValues = useInitialValues(initialInitialValues, instances);
-  const [earliest, latest] = useEarliestLatest(instances);
 
   const [selectedShow, setSelectedShow] = useSelectedShow(
     initialValues,
@@ -199,22 +199,34 @@ export function ReadyForm({
 
   return (
     <>
-      <Modal
-        onClose={closeModal}
-        opened={modalOpened}
-        title={localization.localize(msg({ message: "Create one-time event" }))}
-      >
-        <Stack>
+      <Modal onClose={closeModal} opened={modalOpened}>
+        <Suspense fallback={<LoadingWidget />}>
           <CreateEventForm
             initialValues={{ show: selectedShow }}
             now={now}
             onSubmit={handleCreateEventSubmit}
           />
-        </Stack>
+        </Suspense>
       </Modal>
-      <form onSubmit={handleFormSubmit} style={{ display: "contents" }}>
-        <Center>
-          <Stack w="50%">
+      <Panel
+        color={color}
+        component="form"
+        footer={
+          <Group justify="flex-end">
+            <Button
+              disabled={(!available && !force) || eventCreating || !valid}
+              loading={submitting}
+              type="submit"
+            >
+              {localization.localize(msg({ message: "Ready" }))}
+            </Button>
+          </Group>
+        }
+        onSubmit={handleFormSubmit}
+        title={localization.localize(msg({ message: "Stream" }))}
+      >
+        <Container my="auto" py="md" size="xs" w="100%">
+          <Stack>
             <Select
               clearable={true}
               data={shows.map((show) => ({
@@ -226,82 +238,82 @@ export function ReadyForm({
               placeholder={localization.localize(msg({ message: "No show" }))}
               value={selectedShow}
             />
-            <Group align="flex-end" gap="xs">
+            <Stack align="flex-start" gap="xs">
               <Select
                 clearable={true}
-                data={filteredInstances.map((instance) => ({
-                  label: dayjs
+                data={filteredInstances.map((instance) => {
+                  const start = dayjs
                     .tz(instance.start, instance.event.timezone)
                     .locale(localization.locale)
-                    .local()
-                    .format(
-                      !latest || latest.isSame(earliest, "week")
-                        ? "dddd, LT"
-                        : "LLLL",
-                    ),
-                  value: `${instance.event.id}/${instance.start}/${instance.duration}`,
-                }))}
-                errorProps={{
-                  title: [form.getInputProps("instance").error].find(isString),
-                }}
-                flex={1}
+                    .local();
+                  const end = start.add(dayjs.duration(instance.duration));
+
+                  return {
+                    label: formatRange({ end: end, start: start }).formatted,
+                    value: `${instance.event.id}/${instance.start}/${instance.duration}`,
+                  };
+                })}
                 key={form.key("instance")}
                 label={localization.localize(msg({ message: "Instance" }))}
                 placeholder={localization.localize(
                   msg({ message: "Select instance" }),
                 )}
                 required={true}
+                w="100%"
                 {...form.getInputProps("instance")}
               />
-              <ActionIcon color="inherit" onClick={openModal} size="input-sm">
-                <MdOutlineAddBox size="66%" />
-              </ActionIcon>
-            </Group>
+              <Button
+                onClick={openModal}
+                px={0}
+                rightSection={<TbArrowRight />}
+                size="compact-sm"
+                variant="transparent"
+              >
+                {localization.localize(
+                  msg({ message: "No instance? Create a one-time event" }),
+                )}
+              </Button>
+            </Stack>
             <TextInput
-              errorProps={{
-                title: [form.getInputProps("title").error].find(isString),
-              }}
               key={form.key("title")}
               label={localization.localize(msg({ message: "Title" }))}
-              placeholder={localization.localize(msg({ message: "Set title" }))}
+              placeholder={localization.localize(
+                msg({ message: "Enter title" }),
+              )}
               required={true}
               {...form.getInputProps("title")}
             />
-            <Checkbox
-              key={form.key("start")}
-              label={localization.localize(
-                msg({ message: "Use a soft start" }),
-              )}
-              {...form.getInputProps("start", { type: "checkbox" })}
-            />
-            <Checkbox
-              disabled={available}
-              key={form.key("force")}
-              label={localization.localize(
-                msg({ message: "Replace the current stream" }),
-              )}
-              {...form.getInputProps("force", { type: "checkbox" })}
-            />
-            <Checkbox
-              key={form.key("record")}
-              label={localization.localize(
-                msg({ message: "Record the stream" }),
-              )}
-              {...form.getInputProps("record", { type: "checkbox" })}
-            />
+            <InputWrapper
+              label={localization.localize(msg({ message: "Options" }))}
+            >
+              <Stack gap="xs">
+                <Checkbox
+                  key={form.key("start")}
+                  label={localization.localize(
+                    msg({ message: "Use a soft start" }),
+                  )}
+                  {...form.getInputProps("start", { type: "checkbox" })}
+                />
+                <Checkbox
+                  disabled={available}
+                  key={form.key("force")}
+                  label={localization.localize(
+                    msg({ message: "Replace the current stream" }),
+                  )}
+                  {...form.getInputProps("force", { type: "checkbox" })}
+                />
+                <Checkbox
+                  key={form.key("record")}
+                  label={localization.localize(
+                    msg({ message: "Record the stream" }),
+                  )}
+                  {...form.getInputProps("record", { type: "checkbox" })}
+                />
+              </Stack>
+            </InputWrapper>
           </Stack>
-        </Center>
-        <Button
-          disabled={(!available && !force) || eventCreating || !valid}
-          loaderProps={{ type: "dots" }}
-          loading={submitting}
-          mt="auto"
-          style={{ flexShrink: 0 }}
-          type="submit"
-        >
-          {localization.localize(msg({ message: "Ready" }))}
-        </Button>
-      </form>
+        </Container>
+      </Panel>
     </>
   );
 }

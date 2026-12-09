@@ -1,1 +1,3 @@
-export type IdleWidgetInput = object;
+export type IdleWidgetInput = {
+  color?: string;
+};

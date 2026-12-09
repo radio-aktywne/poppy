@@ -89,8 +89,6 @@ export class Sdk extends HeyApiClient {
       CreateSessionErrors,
       ThrowOnError
     >({
-      bodySerializer: null,
-      parseAs: "text",
       requestValidator: async (data) =>
         await CreateSessionRequestSchema.parseAsync(data),
       responseValidator: async (data) =>

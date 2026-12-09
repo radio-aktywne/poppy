@@ -1,16 +1,21 @@
 import { msg } from "@lingui/core/macro";
-import { useCallback } from "react";
+import { Suspense, useCallback, useState } from "react";
 
 import type { ReadyFormSubmitInput } from "./components/ready-form";
 import type { IdleWidgetInput } from "./types";
 
-import { LoadingWidget } from "../../../../../../common/core/components/generic/loading-widget";
+import { dayjs } from "../../../../../../common/dates/vars/dayjs";
+import { useLocalization } from "../../../../../../isomorphic/localization/hooks/use-localization";
 import { useNotifications } from "../../../../../../isomorphic/notifications/hooks/use-notifications";
 import { useStream } from "../../../../hooks/use-stream";
+import { LoadingPanel } from "../loading-panel";
 import { ReadyForm } from "./components/ready-form";
 
-export function IdleWidget({}: IdleWidgetInput) {
+export function IdleWidget({ color }: IdleWidgetInput) {
+  const { localization } = useLocalization();
   const { notifications } = useNotifications();
+
+  const [now] = useState(() => dayjs().locale(localization.locale).local());
 
   const { ready, state } = useStream();
 
@@ -63,21 +68,25 @@ export function IdleWidget({}: IdleWidgetInput) {
     notifications.error({ message: msg({ message: "Invalid input" }) });
   }, [notifications.error]);
 
-  if (state.state !== "idle") return <LoadingWidget />;
+  if (state.state !== "idle") return <LoadingPanel color={color} />;
 
   return (
-    <ReadyForm
-      initialValues={{
-        force: state.data.force,
-        instance: state.data.instance
-          ? `${state.data.instance.event}/${state.data.instance.start}/${state.data.instance.duration}`
-          : undefined,
-        record: state.data.recording,
-        start: state.data.start,
-        title: state.data.title,
-      }}
-      onError={handleError}
-      onSubmit={handleReady}
-    />
+    <Suspense fallback={<LoadingPanel color={color} />}>
+      <ReadyForm
+        color={color}
+        initialValues={{
+          force: state.data.force,
+          instance: state.data.instance
+            ? `${state.data.instance.event}/${state.data.instance.start}/${state.data.instance.duration}`
+            : undefined,
+          record: state.data.recording,
+          start: state.data.start,
+          title: state.data.title,
+        }}
+        now={now}
+        onError={handleError}
+        onSubmit={handleReady}
+      />
+    </Suspense>
   );
 }

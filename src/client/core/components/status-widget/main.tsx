@@ -1,10 +1,9 @@
 "use client";
 
 import { msg } from "@lingui/core/macro";
-import { Stack, Title } from "@mantine/core";
-import { Center, Logo } from "@radio-aktywne/ui";
+import { Stack, Text } from "@mantine/core";
+import { Logo, Panel } from "@radio-aktywne/ui";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import NextImage from "next/image";
 
 import type { StatusWidgetInput } from "./types";
 
@@ -12,8 +11,8 @@ import { dayjs } from "../../../../common/dates/vars/dayjs";
 import { useLocalization } from "../../../../isomorphic/localization/hooks/use-localization";
 import { useNow } from "../../../generic/hooks/use-now";
 import { orpcClientSideQueryClient } from "../../../orpc/vars/clients";
-import { BusyBadge } from "./components/busy-badge";
-import { FreeBadge } from "./components/free-badge";
+import { BusyStatus } from "./components/busy-status";
+import { FreeStatus } from "./components/free-status";
 
 export function StatusWidget({}: StatusWidgetInput) {
   const { localization } = useLocalization();
@@ -27,33 +26,40 @@ export function StatusWidget({}: StatusWidgetInput) {
     }),
   );
 
+  const instance = streamCheckQuery.data.instance;
+
   return (
-    <Stack align="center" h="100%" w="100%">
-      <Title ta="center">
-        {localization.localize(msg({ message: "Status" }))}
-      </Title>
-      <Center>
-        <Stack align="center" gap="xl">
-          <Logo
-            alt={localization.localize(msg({ message: "Logo" }))}
-            component={NextImage}
-            h="auto"
-            unoptimized={true}
-          />
-          <Title c="dimmed">
+    <Panel
+      color={instance ? "ra-red" : undefined}
+      title={localization.localize(msg({ message: "Status" }))}
+    >
+      <Stack align="center" gap="xl" my="auto" p="md">
+        <Logo
+          alt={localization.localize(msg({ message: "Logo" }))}
+          h="var(--mantine-h1-font-size)"
+        />
+        <Stack align="center" gap={0}>
+          <Text ff="monospace" fw="bold" fz="h2">
             {dayjs
               .unix(timestamp)
               .locale(localization.locale)
               .local()
               .format("LTS")}
-          </Title>
+          </Text>
+          <Text size="sm">
+            {dayjs
+              .unix(timestamp)
+              .locale(localization.locale)
+              .local()
+              .format("dddd, LL")}
+          </Text>
         </Stack>
-      </Center>
-      {streamCheckQuery.data.instance ? (
-        <BusyBadge id={streamCheckQuery.data.instance.event} />
-      ) : (
-        <FreeBadge />
-      )}
-    </Stack>
+        {instance ? (
+          <BusyStatus event={instance.event} start={instance.start} />
+        ) : (
+          <FreeStatus />
+        )}
+      </Stack>
+    </Panel>
   );
 }

@@ -1,8 +1,8 @@
 import { msg } from "@lingui/core/macro";
-import { Button, Select } from "@mantine/core";
+import { Button, Group, Modal, Select, SimpleGrid, Stack } from "@mantine/core";
 import { DateTimePicker } from "@mantine/dates";
+import { Panel } from "@radio-aktywne/ui";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { isString } from "es-toolkit/predicate";
 import { useState } from "react";
 
 import type { CreateEventFormInput } from "./types";
@@ -60,54 +60,63 @@ export function CreateEventForm({
   });
 
   return (
-    <form onSubmit={handleFormSubmit} style={{ display: "contents" }}>
-      <Select
-        clearable={true}
-        data={shows.map((show) => ({ label: show.title, value: show.id }))}
-        errorProps={{
-          title: [form.getInputProps("show").error].find(isString),
-        }}
-        key={form.key("show")}
-        label={localization.localize(msg({ message: "Show" }))}
-        placeholder={localization.localize(msg({ message: "No show" }))}
-        {...form.getInputProps("show")}
-      />
-      <DateTimePicker
-        dropdownType="modal"
-        errorProps={{
-          title: [form.getInputProps("start").error].find(isString),
-        }}
-        key={form.key("start")}
-        label={localization.localize(
-          msg({ context: "time", message: "Start" }),
-        )}
-        maxDate={now.add(1, "hour").format("YYYY-MM-DDTHH:mm:ss")}
-        minDate={now.subtract(1, "hour").format("YYYY-MM-DDTHH:mm:ss")}
-        placeholder={localization.localize(
-          msg({ message: "Select start date and time" }),
-        )}
-        required={true}
-        valueFormat="LLL"
-        {...form.getInputProps("start")}
-      />
-      <DateTimePicker
-        dropdownType="modal"
-        errorProps={{
-          title: [form.getInputProps("end").error].find(isString),
-        }}
-        key={form.key("end")}
-        label={localization.localize(msg({ context: "time", message: "End" }))}
-        minDate={selectedStart}
-        placeholder={localization.localize(
-          msg({ message: "Select end date and time" }),
-        )}
-        required={true}
-        valueFormat="LLL"
-        {...form.getInputProps("end")}
-      />
-      <Button loading={submitting} style={{ flexShrink: 0 }} type="submit">
-        {localization.localize(msg({ message: "Create" }))}
-      </Button>
-    </form>
+    <Panel
+      actions={
+        <Modal.CloseButton
+          aria-label={localization.localize(msg({ message: "Close" }))}
+        />
+      }
+      color="ra-red"
+      component="form"
+      footer={
+        <Group justify="flex-end">
+          <Button loading={submitting} type="submit">
+            {localization.localize(msg({ message: "Create" }))}
+          </Button>
+        </Group>
+      }
+      onSubmit={handleFormSubmit}
+      title={localization.localize(msg({ message: "Create one-time event" }))}
+    >
+      <Stack p="md">
+        <Select
+          clearable={true}
+          data={shows.map((show) => ({ label: show.title, value: show.id }))}
+          key={form.key("show")}
+          label={localization.localize(msg({ message: "Show" }))}
+          placeholder={localization.localize(msg({ message: "No show" }))}
+          {...form.getInputProps("show")}
+        />
+        <SimpleGrid cols={2}>
+          <DateTimePicker
+            key={form.key("start")}
+            label={localization.localize(
+              msg({ context: "time", message: "Start" }),
+            )}
+            maxDate={now.add(1, "hour").format("YYYY-MM-DDTHH:mm:ss")}
+            minDate={now.subtract(1, "hour").format("YYYY-MM-DDTHH:mm:ss")}
+            placeholder={localization.localize(
+              msg({ message: "Select start date and time" }),
+            )}
+            required={true}
+            valueFormat="LLL"
+            {...form.getInputProps("start")}
+          />
+          <DateTimePicker
+            key={form.key("end")}
+            label={localization.localize(
+              msg({ context: "time", message: "End" }),
+            )}
+            minDate={selectedStart}
+            placeholder={localization.localize(
+              msg({ message: "Select end date and time" }),
+            )}
+            required={true}
+            valueFormat="LLL"
+            {...form.getInputProps("end")}
+          />
+        </SimpleGrid>
+      </Stack>
+    </Panel>
   );
 }
