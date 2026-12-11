@@ -39,11 +39,11 @@ msgstr "Wystąpił nieoczekiwany błąd"
 msgid "Broadcast streaming app 🎤"
 msgstr "Broadcast streaming app 🎤"
 
-#: src/client/core/components/status-widget/components/busy-status/main.tsx:58
+#: src/client/core/components/status-widget/components/busy-status/main.tsx:57
 msgid "Busy"
 msgstr "Zajęte"
 
-#: src/client/core/components/stream-widget/components/idle-widget/components/ready-form/components/create-event-form/main.tsx:67
+#: src/client/core/components/stream-widget/components/idle-widget/components/ready-form/components/create-event-form/main.tsx:66
 msgid "Close"
 msgstr "Zamknij"
 
@@ -51,15 +51,15 @@ msgstr "Zamknij"
 msgid "Conflicting input"
 msgstr "Konfliktujące dane"
 
-#: src/client/core/components/stream-widget/components/idle-widget/components/ready-form/components/create-event-form/main.tsx:75
+#: src/client/core/components/stream-widget/components/idle-widget/components/ready-form/components/create-event-form/main.tsx:74
 msgid "Create"
 msgstr "Utwórz"
 
-#: src/client/core/components/stream-widget/components/idle-widget/components/ready-form/components/create-event-form/main.tsx:80
+#: src/client/core/components/stream-widget/components/idle-widget/components/ready-form/components/create-event-form/main.tsx:79
 msgid "Create one-time event"
 msgstr "Utwórz jednorazową emisję"
 
-#: src/client/core/components/stream-widget/components/idle-widget/components/ready-form/components/create-event-form/main.tsx:109
+#: src/client/core/components/stream-widget/components/idle-widget/components/ready-form/components/create-event-form/main.tsx:108
 msgctxt "time"
 msgid "End"
 msgstr "Czas zakończenia"
@@ -145,7 +145,7 @@ msgstr "Termin transmisji jest wymagany"
 msgid "Invalid input"
 msgstr "Nieprawidłowe dane wejściowe"
 
-#: src/client/core/components/status-widget/main.tsx:39
+#: src/client/core/components/status-widget/main.tsx:38
 msgid "Logo"
 msgstr "Logo"
 
@@ -157,8 +157,8 @@ msgstr "Wyloguj się"
 msgid "No instance? Create a one-time event"
 msgstr "Brak terminu? Utwórz jednorazową emisję"
 
-#: src/client/core/components/status-widget/components/busy-status/main.tsx:65
-#: src/client/core/components/stream-widget/components/idle-widget/components/ready-form/components/create-event-form/main.tsx:88
+#: src/client/core/components/status-widget/components/busy-status/main.tsx:64
+#: src/client/core/components/stream-widget/components/idle-widget/components/ready-form/components/create-event-form/main.tsx:87
 #: src/client/core/components/stream-widget/components/idle-widget/components/ready-form/main.tsx:238
 msgid "No show"
 msgstr "Bez audycji"
@@ -168,11 +168,11 @@ msgstr "Bez audycji"
 msgid "Not Found • Studio"
 msgstr "Nie znaleziono • Studio"
 
-#: src/client/core/components/stream-widget/components/recording-badge/main.tsx:18
+#: src/client/core/components/stream-widget/components/recording-badge/main.tsx:17
 msgid "Not recording"
 msgstr "Bez nagrywania"
 
-#: src/client/core/components/stream-widget/components/live-widget/components/live-preview/main.tsx:69
+#: src/client/core/components/stream-widget/components/live-widget/components/live-preview/main.tsx:65
 msgid "On air · {range}"
 msgstr "Na żywo · {range}"
 
@@ -180,7 +180,7 @@ msgstr "Na żywo · {range}"
 msgid "Options"
 msgstr "Opcje"
 
-#: src/client/core/components/stream-widget/components/live-widget/components/live-preview/main.tsx:92
+#: src/client/core/components/stream-widget/components/live-widget/components/live-preview/main.tsx:88
 msgid "Overtime"
 msgstr "Przekroczony czas"
 
@@ -200,7 +200,7 @@ msgstr "Gotowe do startu · {range}"
 msgid "Record the stream"
 msgstr "Nagraj transmisję"
 
-#: src/client/core/components/stream-widget/components/recording-badge/main.tsx:14
+#: src/client/core/components/stream-widget/components/recording-badge/main.tsx:13
 msgid "Recording"
 msgstr "Nagrywanie"
 
@@ -212,7 +212,7 @@ msgstr "Zastąp trwającą transmisję"
 msgid "Retry"
 msgstr "Spróbuj ponownie"
 
-#: src/client/core/components/stream-widget/components/idle-widget/components/ready-form/components/create-event-form/main.tsx:113
+#: src/client/core/components/stream-widget/components/idle-widget/components/ready-form/components/create-event-form/main.tsx:112
 msgid "Select end date and time"
 msgstr "Wybierz datę i godzinę zakończenia"
 
@@ -220,11 +220,11 @@ msgstr "Wybierz datę i godzinę zakończenia"
 msgid "Select instance"
 msgstr "Wybierz termin transmisji"
 
-#: src/client/core/components/stream-widget/components/idle-widget/components/ready-form/components/create-event-form/main.tsx:100
+#: src/client/core/components/stream-widget/components/idle-widget/components/ready-form/components/create-event-form/main.tsx:99
 msgid "Select start date and time"
 msgstr "Wybierz datę i godzinę rozpoczęcia"
 
-#: src/client/core/components/stream-widget/components/idle-widget/components/ready-form/components/create-event-form/main.tsx:87
+#: src/client/core/components/stream-widget/components/idle-widget/components/ready-form/components/create-event-form/main.tsx:86
 #: src/client/core/components/stream-widget/components/idle-widget/components/ready-form/main.tsx:236
 msgid "Show"
 msgstr "Audycja"
@@ -238,12 +238,12 @@ msgctxt "action"
 msgid "Start"
 msgstr "Start"
 
-#: src/client/core/components/stream-widget/components/idle-widget/components/ready-form/components/create-event-form/main.tsx:95
+#: src/client/core/components/stream-widget/components/idle-widget/components/ready-form/components/create-event-form/main.tsx:94
 msgctxt "time"
 msgid "Start"
 msgstr "Czas rozpoczęcia"
 
-#: src/client/core/components/status-widget/main.tsx:35
+#: src/client/core/components/status-widget/main.tsx:34
 msgid "Status"
 msgstr "Status"
 
@@ -308,7 +308,7 @@ msgstr "Transmisja została zakończona, ale niektóre zasoby nie zostały popra
 
 #: src/app/(root)/(main)/(home)/page.tsx:21
 #: src/app/(root)/layout.tsx:45
-#: src/client/core/components/stream-widget/main.tsx:44
+#: src/client/core/components/stream-widget/main.tsx:41
 msgid "Studio"
 msgstr "Studio"
 
@@ -320,11 +320,11 @@ msgstr "Wyślij"
 msgid "This page doesn't exist"
 msgstr "Ta strona nie istnieje"
 
-#: src/client/core/components/stream-widget/components/live-widget/components/live-preview/main.tsx:93
+#: src/client/core/components/stream-widget/components/live-widget/components/live-preview/main.tsx:89
 msgid "Time left"
 msgstr "Do końca"
 
-#: src/client/core/components/stream-widget/components/live-widget/components/live-preview/main.tsx:79
+#: src/client/core/components/stream-widget/components/live-widget/components/live-preview/main.tsx:75
 msgid "Time on air"
 msgstr "Czas na antenie"
 
