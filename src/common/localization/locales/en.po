@@ -35,7 +35,7 @@ msgstr "All apps"
 msgid "An unexpected error occurred"
 msgstr "An unexpected error occurred"
 
-#: src/app/(root)/layout.tsx:39
+#: src/app/(root)/layout.tsx:38
 msgid "Broadcast streaming app 🎤"
 msgstr "Broadcast streaming app 🎤"
 
@@ -306,8 +306,8 @@ msgstr "Stream stopped"
 msgid "Stream stopped, but some resources failed to clean up"
 msgstr "Stream stopped, but some resources failed to clean up"
 
-#: src/app/(root)/(main)/(home)/page.tsx:21
-#: src/app/(root)/layout.tsx:45
+#: src/app/(root)/(main)/(home)/page.tsx:20
+#: src/app/(root)/layout.tsx:44
 #: src/client/core/components/stream-widget/main.tsx:41
 msgid "Studio"
 msgstr "Studio"

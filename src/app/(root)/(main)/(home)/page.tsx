@@ -9,7 +9,6 @@ import type {
 import type { Schemas } from "./schemas";
 import type { Keys } from "./types";
 
-import { Metadata } from "../../../../isomorphic/metadata/components/metadata";
 import { Authenticated } from "../../../../server/access/components/authenticated";
 import { createMetadata } from "../../../../server/metadata/lib/create-metadata";
 import { HomePageView } from "./page.view";
@@ -35,7 +34,6 @@ export default async function HomePage({}: PageInput<Keys.Path, Keys.Query>) {
 
   return (
     <Authenticated>
-      <Metadata title={await getTitle({})} />
       <HomePageView />
     </Authenticated>
   );
